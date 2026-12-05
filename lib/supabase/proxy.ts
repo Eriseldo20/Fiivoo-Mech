@@ -42,8 +42,12 @@ export async function updateSession(request: NextRequest) {
 
   // If user is logged in and trying to access auth pages, redirect to dashboard
   if (request.nextUrl.pathname.startsWith("/auth") && user) {
-    // Allow callback route
-    if (request.nextUrl.pathname === "/auth/callback") {
+    // The callback signs the user in, and the recovery session must be able
+    // to reach the page where the new password is set.
+    if (
+      request.nextUrl.pathname === "/auth/callback" ||
+      request.nextUrl.pathname === "/auth/update-password"
+    ) {
       return supabaseResponse
     }
     const url = request.nextUrl.clone()
