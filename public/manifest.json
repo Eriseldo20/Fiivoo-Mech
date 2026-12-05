@@ -1,0 +1,11 @@
+{
+  "name": "Fiivoo Mech",
+  "short_name": "Fiivoo",
+  "description": "Modern auto shop management",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "icons": [
+    { "src": "/icon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/apple-icon.png", "type": "image/png", "sizes": "180x180" }
+  ]
+}
