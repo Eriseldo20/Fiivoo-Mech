@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
+import { toast } from 'sonner'
 import { createClient } from '@/lib/supabase/client'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -26,7 +27,15 @@ export function JobStatusActions({ jobId, currentStatus }: JobStatusActionsProps
   const [isLoading, setIsLoading] = useState<string | null>(null)
   const [showSuccess, setShowSuccess] = useState(false)
 
-  const statusFlow = {
+  type StatusIcon = React.ComponentType<{ className?: string }>
+  type StatusStep = {
+    next: string
+    label: string
+    icon: StatusIcon
+    alt?: { status: string; label: string; icon: StatusIcon }
+  }
+
+  const statusFlow: Record<string, StatusStep | null> = {
     pending: { next: 'in_progress', label: t('startJob'), icon: Play },
     in_progress: { next: 'completed', label: t('markComplete'), icon: CheckCircle, alt: { status: 'awaiting_parts', label: t('awaitingParts'), icon: Pause } },
     awaiting_parts: { next: 'in_progress', label: t('resumeWork'), icon: Play },
@@ -71,12 +80,13 @@ export function JobStatusActions({ jobId, currentStatus }: JobStatusActionsProps
       }
     } catch (err) {
       console.error('Failed to update status:', err)
+      toast.error(t('statusUpdateFailed'))
     } finally {
       setIsLoading(null)
     }
   }
 
-  const flow = statusFlow[currentStatus as keyof typeof statusFlow]
+  const flow = statusFlow[currentStatus]
   
   if (!flow) return null
 
@@ -115,7 +125,7 @@ export function JobStatusActions({ jobId, currentStatus }: JobStatusActionsProps
         {flow.alt && (
           <Button
             variant="outline"
-            onClick={() => handleStatusChange(flow.alt.status)}
+            onClick={() => flow.alt && handleStatusChange(flow.alt.status)}
             disabled={isLoading !== null}
           >
             {isLoading === flow.alt.status ? (

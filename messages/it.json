@@ -134,7 +134,9 @@
     "resumeWork": "Riprendi lavoro",
     "markInvoiced": "Segna come fatturato",
     "updateStatus": "Aggiorna stato",
-    "jobCompleted": "Lavoro completato"
+    "jobCompleted": "Lavoro completato",
+    "searchJobs": "Cerca lavori, veicoli, clienti...",
+    "statusUpdateFailed": "Impossibile aggiornare lo stato del lavoro. Riprova."
   },
   "estimates": {
     "title": "Preventivi",

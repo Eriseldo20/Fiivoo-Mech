@@ -173,7 +173,9 @@
     "resumeWork": "Reanudar trabajo",
     "markInvoiced": "Marcar como facturado",
     "updateStatus": "Actualizar estado",
-    "jobCompleted": "Trabajo completado"
+    "jobCompleted": "Trabajo completado",
+    "searchJobs": "Buscar trabajos, vehículos, clientes...",
+    "statusUpdateFailed": "No se pudo actualizar el estado del trabajo. Inténtalo de nuevo."
   },
   "estimates": {
     "title": "Presupuestos",

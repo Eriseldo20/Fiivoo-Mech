@@ -173,7 +173,9 @@
     "resumeWork": "Resume Work",
     "markInvoiced": "Mark Invoiced",
     "updateStatus": "Update Status",
-    "jobCompleted": "Job Completed"
+    "jobCompleted": "Job Completed",
+    "searchJobs": "Search jobs, vehicles, customers...",
+    "statusUpdateFailed": "Couldn't update the job status. Please try again."
   },
   "estimates": {
     "title": "Estimates",

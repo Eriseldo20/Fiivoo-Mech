@@ -173,7 +173,9 @@
     "resumeWork": "Vazhdo punën",
     "markInvoiced": "Shëno si faturuar",
     "updateStatus": "Përditëso statusin",
-    "jobCompleted": "Puna u përfundua"
+    "jobCompleted": "Puna u përfundua",
+    "searchJobs": "Kërko punë, automjete, klientë...",
+    "statusUpdateFailed": "Statusi i punës nuk u përditësua. Provo përsëri."
   },
   "estimates": {
     "title": "Ofertat",

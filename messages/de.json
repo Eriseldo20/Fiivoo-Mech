@@ -173,7 +173,9 @@
     "resumeWork": "Arbeit fortsetzen",
     "markInvoiced": "Als abgerechnet markieren",
     "updateStatus": "Status aktualisieren",
-    "jobCompleted": "Auftrag abgeschlossen"
+    "jobCompleted": "Auftrag abgeschlossen",
+    "searchJobs": "Aufträge, Fahrzeuge, Kunden suchen...",
+    "statusUpdateFailed": "Auftragsstatus konnte nicht aktualisiert werden. Bitte erneut versuchen."
   },
   "estimates": {
     "title": "Kostenvoranschläge",

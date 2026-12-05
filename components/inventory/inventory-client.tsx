@@ -64,6 +64,7 @@ import {
   Hash
 } from 'lucide-react'
 import { useCurrency } from '@/components/providers/currency-provider'
+import { fromBase, rateFor, toBase } from '@/lib/currency'
 import { PhotoUpload } from '@/components/vehicles/photo-upload'
 import { getBlobUrl } from '@/lib/blob'
 
@@ -160,6 +161,16 @@ export function InventoryClient({ initialInventory }: InventoryClientProps) {
     })
   }
 
+  // Prices are stored in the EUR base but typed in the shop's currency,
+  // so convert on the way into and out of the form.
+  const displayRate = rateFor(money.currency, money.eurToAllRate)
+  const baseToInput = (base: number | null) =>
+    base == null ? '' : String(Math.round(fromBase(base, money.currency, displayRate) * 100) / 100)
+  const inputToBase = (value: string) => {
+    const parsed = parseFloat(value)
+    return Number.isFinite(parsed) ? toBase(parsed, money.currency, displayRate) : null
+  }
+
   const handleEdit = (item: InventoryItem) => {
     setEditingItem(item)
     setFormData({
@@ -169,8 +180,8 @@ export function InventoryClient({ initialInventory }: InventoryClientProps) {
       category: item.category || 'parts',
       quantity: item.quantity.toString(),
       min_quantity: item.min_quantity.toString(),
-      unit_cost: item.unit_cost?.toString() || '',
-      sell_price: item.sell_price?.toString() || '',
+      unit_cost: baseToInput(item.unit_cost),
+      sell_price: baseToInput(item.sell_price),
       location: item.location || '',
       supplier: item.supplier || '',
       image_url: item.image_url || null,
@@ -189,8 +200,8 @@ export function InventoryClient({ initialInventory }: InventoryClientProps) {
       category: formData.category,
       quantity: parseInt(formData.quantity) || 0,
       min_quantity: parseInt(formData.min_quantity) || 0,
-      unit_cost: formData.unit_cost ? parseFloat(formData.unit_cost) : null,
-      sell_price: formData.sell_price ? parseFloat(formData.sell_price) : null,
+      unit_cost: inputToBase(formData.unit_cost),
+      sell_price: inputToBase(formData.sell_price),
       location: formData.location || null,
       supplier: formData.supplier || null,
       image_url: formData.image_url || null,

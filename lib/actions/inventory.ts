@@ -1,6 +1,6 @@
 'use server'
 
-import { revalidateTag } from 'next/cache'
+import { updateTag } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { requireDashboardUser } from '@/lib/auth/roles'
 import { CACHE_TAGS } from '@/lib/data/cached-queries'
@@ -59,8 +59,8 @@ export async function saveInventoryItem(
     if (error) return { ok: false, error: error.message }
   }
 
-  revalidateTag(CACHE_TAGS.INVENTORY, 'max')
-  revalidateTag(CACHE_TAGS.DASHBOARD, 'max')
+  updateTag(CACHE_TAGS.INVENTORY)
+  updateTag(CACHE_TAGS.DASHBOARD)
   return { ok: true }
 }
 
@@ -93,8 +93,8 @@ export async function restockInventoryItem(
   })
   if (txError) return { ok: false, error: txError.message }
 
-  revalidateTag(CACHE_TAGS.INVENTORY, 'max')
-  revalidateTag(CACHE_TAGS.DASHBOARD, 'max')
+  updateTag(CACHE_TAGS.INVENTORY)
+  updateTag(CACHE_TAGS.DASHBOARD)
   return { ok: true }
 }
 
@@ -110,7 +110,7 @@ export async function deleteInventoryItem(itemId: string): Promise<ActionResult>
     .eq('shop_id', user.shopId)
   if (error) return { ok: false, error: error.message }
 
-  revalidateTag(CACHE_TAGS.INVENTORY, 'max')
-  revalidateTag(CACHE_TAGS.DASHBOARD, 'max')
+  updateTag(CACHE_TAGS.INVENTORY)
+  updateTag(CACHE_TAGS.DASHBOARD)
   return { ok: true }
 }

@@ -134,7 +134,9 @@
     "resumeWork": "Reprendre le travail",
     "markInvoiced": "Marquer comme facturé",
     "updateStatus": "Mettre à jour le statut",
-    "jobCompleted": "Travail terminé"
+    "jobCompleted": "Travail terminé",
+    "searchJobs": "Rechercher travaux, véhicules, clients...",
+    "statusUpdateFailed": "Impossible de mettre à jour le statut. Veuillez réessayer."
   },
   "estimates": {
     "title": "Devis",

@@ -1,44 +1,44 @@
 'use server'
 
-import { revalidateTag, revalidatePath } from 'next/cache'
+import { updateTag, revalidatePath } from 'next/cache'
 import { CACHE_TAGS } from '@/lib/data/cached-queries'
 
 // Revalidate specific cache tags
 export async function revalidateJobs() {
-  revalidateTag(CACHE_TAGS.JOBS, 'max')
-  revalidateTag(CACHE_TAGS.DASHBOARD, 'max')
+  updateTag(CACHE_TAGS.JOBS)
+  updateTag(CACHE_TAGS.DASHBOARD)
 }
 
 export async function revalidateEstimates() {
-  revalidateTag(CACHE_TAGS.ESTIMATES, 'max')
-  revalidateTag(CACHE_TAGS.DASHBOARD, 'max')
+  updateTag(CACHE_TAGS.ESTIMATES)
+  updateTag(CACHE_TAGS.DASHBOARD)
 }
 
 export async function revalidateCustomers() {
-  revalidateTag(CACHE_TAGS.CUSTOMERS, 'max')
-  revalidateTag(CACHE_TAGS.DASHBOARD, 'max')
+  updateTag(CACHE_TAGS.CUSTOMERS)
+  updateTag(CACHE_TAGS.DASHBOARD)
 }
 
 export async function revalidateVehicles() {
-  revalidateTag(CACHE_TAGS.VEHICLES, 'max')
+  updateTag(CACHE_TAGS.VEHICLES)
 }
 
 export async function revalidateInventory() {
-  revalidateTag(CACHE_TAGS.INVENTORY, 'max')
+  updateTag(CACHE_TAGS.INVENTORY)
 }
 
 export async function revalidateReminders() {
-  revalidateTag(CACHE_TAGS.REMINDERS, 'max')
+  updateTag(CACHE_TAGS.REMINDERS)
 }
 
 export async function revalidateDashboard() {
-  revalidateTag(CACHE_TAGS.DASHBOARD, 'max')
+  updateTag(CACHE_TAGS.DASHBOARD)
 }
 
 // Revalidate all caches
 export async function revalidateAll() {
   Object.values(CACHE_TAGS).forEach(tag => {
-    revalidateTag(tag, 'max')
+    updateTag(tag)
   })
 }
 
