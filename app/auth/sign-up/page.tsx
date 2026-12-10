@@ -10,6 +10,7 @@ import Image from "next/image"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { useTranslations } from "next-intl"
+import { AuthLanguageSelect } from "@/components/auth/auth-language-select"
 
 export default function SignUpPage() {
   const t = useTranslations("auth")
@@ -76,6 +77,9 @@ export default function SignUpPage() {
     <div className="flex min-h-svh w-full items-center justify-center p-6 md:p-10">
       <div className="w-full max-w-md">
         <div className="flex flex-col gap-8">
+          <div className="flex justify-end">
+            <AuthLanguageSelect />
+          </div>
           {/* Logo */}
           <div className="flex flex-col items-center gap-3">
             <Image

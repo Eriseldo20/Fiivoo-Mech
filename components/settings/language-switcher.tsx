@@ -60,6 +60,7 @@ function getFlag(locale: string): string {
   const flags: Record<string, string> = {
     en: '🇺🇸',
     sq: '🇦🇱',
+    mk: '🇲🇰',
     de: '🇩🇪',
     es: '🇪🇸',
     fr: '🇫🇷',

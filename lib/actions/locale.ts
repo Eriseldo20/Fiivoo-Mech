@@ -12,7 +12,9 @@ export async function setUserLocale(locale: Locale) {
   cookieStore.set('locale', locale, {
     path: '/',
     maxAge: 60 * 60 * 24 * 365, // 1 year
-    sameSite: 'lax',
+    // SameSite=None so the choice persists when the app is embedded in an iframe (e.g. the v0 preview).
+    sameSite: 'none',
+    secure: true,
   })
 }
 

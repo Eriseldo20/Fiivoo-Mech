@@ -57,7 +57,9 @@
     "analytics": "Analitika",
     "settings": "Cilësimet",
     "signOut": "Dilni",
-    "suppliers": "Furnitorët"
+    "suppliers": "Furnitorët",
+    "sectionMain": "Kryesore",
+    "sectionFleetStock": "Flota dhe Stoku"
   },
   "dashboard": {
     "title": "Paneli",
@@ -661,7 +663,14 @@
     "estHours": "Orë të vlerësuara",
     "actualHours": "Orë faktike",
     "started": "Filluar",
-    "completed": "Përfunduar"
+    "completed": "Përfunduar",
+    "deleteJob": "Fshi punën",
+    "deleteJobTitle": "Të fshihet puna {number}?",
+    "deleteJobDesc": "Kjo heq përgjithmonë kartelën e punës me detyrat, fotot dhe orët e regjistruara. Pjesët e marra nga stoku kthehen në inventar.",
+    "deleteJobAlsoEstimate": "Fshi edhe preventivin e lidhur (pjesët kthehen në stok dhe pagesa hiqet)",
+    "cancelDelete": "Anulo",
+    "deleteJobSuccess": "Puna u fshi dhe stoku u rikthye",
+    "deleteJobFailed": "Fshirja e punës dështoi. Provoni përsëri."
   },
   "jobPhotos": {
     "jobPhotos": "Fotot e punës",

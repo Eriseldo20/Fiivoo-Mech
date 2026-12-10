@@ -10,6 +10,7 @@ import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { useTranslations } from "next-intl"
 import { Boxes, ClipboardList, FileText } from "lucide-react"
+import { AuthLanguageSelect } from "@/components/auth/auth-language-select"
 
 export default function LoginPage() {
   const t = useTranslations("auth")
@@ -121,6 +122,9 @@ export default function LoginPage() {
       {/* Form panel */}
       <div className="flex w-full items-center justify-center p-6 md:p-10 lg:w-1/2">
         <div className="w-full max-w-sm">
+          <div className="mb-6 flex justify-end">
+            <AuthLanguageSelect />
+          </div>
           {/* Mobile logo */}
           <div className="mb-10 flex items-center justify-center gap-2.5 lg:hidden">
             <Image

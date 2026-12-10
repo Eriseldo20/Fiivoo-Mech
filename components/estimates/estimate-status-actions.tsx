@@ -232,17 +232,9 @@ export function EstimateStatusActions({ estimateId, currentStatus, estimate }: E
     try {
       const supabase = createClient()
       
-      // First delete estimate items
-      await supabase
-        .from('estimate_items')
-        .delete()
-        .eq('estimate_id', estimateId)
-      
-      // Then delete the estimate
-      const { error } = await supabase
-        .from('estimates')
-        .delete()
-        .eq('id', estimateId)
+      const { error } = await supabase.rpc('delete_estimate_with_restock', {
+        p_estimate_id: estimateId,
+      })
 
       if (error) throw error
       

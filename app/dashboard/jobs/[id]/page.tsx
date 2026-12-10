@@ -20,6 +20,7 @@ import { cn } from '@/lib/utils'
 import { formatMoney, toCurrencyCode } from '@/lib/currency'
 import { getBlobUrl } from '@/lib/blob'
 import { JobStatusActions } from '@/components/jobs/job-status-actions'
+import { JobDeleteButton } from '@/components/jobs/job-delete-button'
 import { JobTrackingPanel } from '@/components/jobs/job-tracking-panel'
 import { JobTimingWarning } from '@/components/jobs/job-timing-warning'
 import { JobPhotos, type JobPhoto } from '@/components/jobs/job-photos'
@@ -104,6 +105,7 @@ export default async function JobDetailPage({
   // Only owners see prices / estimates
   const currentUser = await getCurrentUser()
   const canSeePrices = currentUser?.role === 'owner'
+  const canDelete = currentUser?.role === 'owner' || currentUser?.role === 'manager'
 
   return (
     <div className="min-h-screen overflow-x-hidden">
@@ -160,6 +162,13 @@ export default async function JobDetailPage({
                   {t('edit')}
                 </Button>
               </Link>
+              {canDelete && (
+                <JobDeleteButton
+                  jobId={job.id}
+                  jobNumber={job.job_number}
+                  hasEstimate={Boolean(job.source_estimate_id) || (estimates?.length ?? 0) > 0}
+                />
+              )}
             </div>
           </div>
         </div>

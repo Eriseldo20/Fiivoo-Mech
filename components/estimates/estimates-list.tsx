@@ -58,24 +58,19 @@ export function EstimatesList({ estimates }: EstimatesListProps) {
     setIsDeleting(true)
     const supabase = createClient()
     
-    // First delete estimate items
-    await supabase
-      .from('estimate_items')
-      .delete()
-      .eq('estimate_id', deleteId)
-    
-    // Then delete the estimate
-    const { error } = await supabase
-      .from('estimates')
-      .delete()
-      .eq('id', deleteId)
-    
+    const { error } = await supabase.rpc('delete_estimate_with_restock', {
+      p_estimate_id: deleteId,
+    })
+
     setIsDeleting(false)
     setDeleteId(null)
-    
-    if (!error) {
-      router.refresh()
+
+    if (error) {
+      console.error('Failed to delete estimate:', error)
+      alert(t('deleteFailed'))
+      return
     }
+    router.refresh()
   }
 
   if (estimates.length === 0) {

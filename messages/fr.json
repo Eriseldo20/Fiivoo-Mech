@@ -9,7 +9,9 @@
     "calendar": "Calendrier",
     "analytics": "Analyses",
     "settings": "Parametres",
-    "suppliers": "Fournisseurs"
+    "suppliers": "Fournisseurs",
+    "sectionMain": "Principal",
+    "sectionFleetStock": "Flotte et stock"
   },
   "common": {
     "search": "Rechercher...",
@@ -544,7 +546,14 @@
     "estHours": "Heures est.",
     "actualHours": "Heures réelles",
     "started": "Commencé",
-    "completed": "Terminé"
+    "completed": "Terminé",
+    "deleteJob": "Supprimer le travail",
+    "deleteJobTitle": "Supprimer le travail {number} ?",
+    "deleteJobDesc": "Cela supprime définitivement la fiche avec ses tâches, photos et heures saisies. Les pièces prises du stock sont remises en inventaire.",
+    "deleteJobAlsoEstimate": "Supprimer aussi le devis lié (ses pièces retournent en stock et le paiement est supprimé)",
+    "cancelDelete": "Annuler",
+    "deleteJobSuccess": "Travail supprimé et stock restauré",
+    "deleteJobFailed": "Échec de la suppression. Veuillez réessayer."
   },
   "jobPhotos": {
     "jobPhotos": "Photos du travail",

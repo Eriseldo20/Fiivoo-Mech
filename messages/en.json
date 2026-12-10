@@ -57,7 +57,9 @@
     "analytics": "Analytics",
     "settings": "Settings",
     "signOut": "Sign Out",
-    "suppliers": "Suppliers"
+    "suppliers": "Suppliers",
+    "sectionMain": "Main",
+    "sectionFleetStock": "Fleet & Stock"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -650,7 +652,14 @@
     "estHours": "Est. Hours",
     "actualHours": "Actual Hours",
     "started": "Started",
-    "completed": "Completed"
+    "completed": "Completed",
+    "deleteJob": "Delete job",
+    "deleteJobTitle": "Delete job {number}?",
+    "deleteJobDesc": "This permanently removes the job card with its tasks, photos and logged hours. Any parts taken from stock for it are put back into inventory.",
+    "deleteJobAlsoEstimate": "Also delete the linked estimate (its parts go back into stock and its payment record is removed)",
+    "cancelDelete": "Cancel",
+    "deleteJobSuccess": "Job deleted and stock restored",
+    "deleteJobFailed": "Failed to delete job. Please try again."
   },
   "jobPhotos": {
     "jobPhotos": "Job Photos",

@@ -199,7 +199,7 @@ export function Sidebar({ shopName, role }: SidebarProps) {
       {/* ── Navigation ── */}
       <nav className="flex-1 overflow-y-auto px-3 py-3 space-y-0.5">
         {/* Main */}
-        {!collapsed && <SectionLabel label="Main" collapsed={collapsed} />}
+        {!collapsed && <SectionLabel label={t('sectionMain')} collapsed={collapsed} />}
         {mainItems.map((item) => (
           <NavItem
             key={item.href}
@@ -211,7 +211,7 @@ export function Sidebar({ shopName, role }: SidebarProps) {
         ))}
 
         {/* Fleet */}
-        <SectionLabel label="Fleet & Stock" collapsed={collapsed} />
+        <SectionLabel label={t('sectionFleetStock')} collapsed={collapsed} />
         {fleetItems.map((item) => (
           <NavItem
             key={item.href}
