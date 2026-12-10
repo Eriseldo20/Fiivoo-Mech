@@ -57,7 +57,9 @@
     "analytics": "Analytics",
     "settings": "Settings",
     "signOut": "Sign Out",
-    "suppliers": "Suppliers"
+    "suppliers": "Suppliers",
+    "sectionMain": "Main",
+    "sectionFleetStock": "Fleet & Stock"
   },
   "dashboard": {
     "title": "Dashboard",

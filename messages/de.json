@@ -57,7 +57,9 @@
     "analytics": "Analysen",
     "settings": "Einstellungen",
     "signOut": "Abmelden",
-    "suppliers": "Lieferanten"
+    "suppliers": "Lieferanten",
+    "sectionMain": "Allgemein",
+    "sectionFleetStock": "Fuhrpark & Lager"
   },
   "dashboard": {
     "title": "Dashboard",

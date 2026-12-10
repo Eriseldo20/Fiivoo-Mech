@@ -57,7 +57,9 @@
     "analytics": "Analitika",
     "settings": "Cilësimet",
     "signOut": "Dilni",
-    "suppliers": "Furnitorët"
+    "suppliers": "Furnitorët",
+    "sectionMain": "Kryesore",
+    "sectionFleetStock": "Flota dhe Stoku"
   },
   "dashboard": {
     "title": "Paneli",

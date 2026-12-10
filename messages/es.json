@@ -57,7 +57,9 @@
     "analytics": "Analíticas",
     "settings": "Configuración",
     "signOut": "Cerrar Sesión",
-    "suppliers": "Proveedores"
+    "suppliers": "Proveedores",
+    "sectionMain": "Principal",
+    "sectionFleetStock": "Flota y stock"
   },
   "dashboard": {
     "title": "Panel",

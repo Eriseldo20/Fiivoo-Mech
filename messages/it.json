@@ -9,7 +9,9 @@
     "calendar": "Calendario",
     "analytics": "Analisi",
     "settings": "Impostazioni",
-    "suppliers": "Fornitori"
+    "suppliers": "Fornitori",
+    "sectionMain": "Principale",
+    "sectionFleetStock": "Flotta e magazzino"
   },
   "common": {
     "search": "Cerca...",

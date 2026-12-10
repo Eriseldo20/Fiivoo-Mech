@@ -57,7 +57,9 @@
     "analytics": "Аналитика",
     "settings": "Поставки",
     "signOut": "Одјави се",
-    "suppliers": "Добавувачи"
+    "suppliers": "Добавувачи",
+    "sectionMain": "Главно",
+    "sectionFleetStock": "Возен парк и залиха"
   },
   "dashboard": {
     "title": "Контролна табла",
