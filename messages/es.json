@@ -663,7 +663,14 @@
     "estHours": "Horas est.",
     "actualHours": "Horas reales",
     "started": "Iniciado",
-    "completed": "Completado"
+    "completed": "Completado",
+    "deleteJob": "Eliminar trabajo",
+    "deleteJobTitle": "¿Eliminar el trabajo {number}?",
+    "deleteJobDesc": "Esto elimina permanentemente la orden con sus tareas, fotos y horas registradas. Las piezas tomadas del stock vuelven al inventario.",
+    "deleteJobAlsoEstimate": "Eliminar también el presupuesto vinculado (sus piezas vuelven al stock y se elimina el pago)",
+    "cancelDelete": "Cancelar",
+    "deleteJobSuccess": "Trabajo eliminado y stock restaurado",
+    "deleteJobFailed": "No se pudo eliminar el trabajo. Inténtalo de nuevo."
   },
   "jobPhotos": {
     "jobPhotos": "Fotos del trabajo",

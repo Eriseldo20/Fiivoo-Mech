@@ -546,7 +546,14 @@
     "estHours": "Ore stimate",
     "actualHours": "Ore effettive",
     "started": "Iniziato",
-    "completed": "Completato"
+    "completed": "Completato",
+    "deleteJob": "Elimina lavoro",
+    "deleteJobTitle": "Eliminare il lavoro {number}?",
+    "deleteJobDesc": "Questo rimuove definitivamente la scheda con attività, foto e ore registrate. I ricambi prelevati dal magazzino vengono reintegrati.",
+    "deleteJobAlsoEstimate": "Elimina anche il preventivo collegato (i ricambi tornano in magazzino e il pagamento viene rimosso)",
+    "cancelDelete": "Annulla",
+    "deleteJobSuccess": "Lavoro eliminato e magazzino ripristinato",
+    "deleteJobFailed": "Eliminazione non riuscita. Riprova."
   },
   "jobPhotos": {
     "jobPhotos": "Foto del lavoro",
