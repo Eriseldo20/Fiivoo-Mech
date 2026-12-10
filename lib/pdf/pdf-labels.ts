@@ -1,4 +1,4 @@
-import { enUS, sq, de, es, fr, it } from 'date-fns/locale'
+import { enUS, sq, mk, de, es, fr, it } from 'date-fns/locale'
 import type { Locale as DateFnsLocale } from 'date-fns'
 import { defaultLocale, type Locale } from '@/lib/i18n/config'
 
@@ -67,6 +67,37 @@ const LABELS: Record<Locale, PdfLabels> = {
       approved: 'APPROVED',
       rejected: 'REJECTED',
       expired: 'EXPIRED',
+    },
+  },
+  // Cyrillic can't render in the built-in PDF font, so Macedonian is romanized.
+  mk: {
+    title: 'PONUDA',
+    billTo: 'ZA KLIENT',
+    vehicle: 'VOZILO',
+    noCustomer: 'Nema dodelen klient',
+    noVehicle: 'Nema dodeleno vozilo',
+    plate: 'Tablicka',
+    vin: 'VIN',
+    date: 'Datum',
+    validUntil: 'Vazi do',
+    description: 'Opis',
+    type: 'Tip',
+    qty: 'Kol.',
+    unitPrice: 'Edinecna cena',
+    lineTotal: 'Vkupno',
+    parts: 'Delovi',
+    labor: 'Trud',
+    subtotal: 'Megjuzbir',
+    tax: 'DDV',
+    total: 'VKUPNO',
+    notes: 'Beleski',
+    thankYou: 'Vi blagodarime za doverbata!',
+    statuses: {
+      draft: 'NACRT',
+      sent: 'ISPRATENA',
+      approved: 'ODOBRENA',
+      rejected: 'ODBIENA',
+      expired: 'ISTECENA',
     },
   },
   sq: {
@@ -222,12 +253,14 @@ const LABELS: Record<Locale, PdfLabels> = {
 }
 
 /** date-fns locales so printed dates read naturally in each language. */
-const DATE_LOCALES: Record<Locale, DateFnsLocale> = { en: enUS, sq, de, es, fr, it }
+const DATE_LOCALES: Record<Locale, DateFnsLocale> = { en: enUS, sq, mk, de, es, fr, it }
 
 /** Long date pattern per language: most of Europe leads with the day. */
 const DATE_FORMATS: Record<Locale, string> = {
   en: 'MMMM d, yyyy',
   sq: 'd MMMM yyyy',
+  // Numeric so no Cyrillic month names reach the PDF font.
+  mk: 'dd.MM.yyyy',
   de: 'd. MMMM yyyy',
   es: "d 'de' MMMM yyyy",
   fr: 'd MMMM yyyy',
